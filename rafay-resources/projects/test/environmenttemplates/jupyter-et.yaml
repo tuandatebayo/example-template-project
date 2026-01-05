@@ -1,0 +1,45 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://jupyter.org/assets/homepage/main-logo.svg
+  description: Free software, open standards, and web services for interactive computing across all programming languages
+  displayName: Jupyter hub
+  name: jupyter-env-template
+  project: test
+spec:
+  iconURL: https://jupyter.org/assets/homepage/main-logo.svg
+  agents:
+  - name: bcm11-agent 
+  resources:
+  - kind: resourcetemplate
+    name: jupyter-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  - name: namespace
+    options:
+      description: Namespace for Jupyter deployment
+    value: jhub
+    valueType: text
+  - name: release_name
+    options:
+      description: Helm name release
+    value: jupyterhub
+    valueType: text
+  - name: chart_version
+    options:
+      description: Jupyterhub chart version
+    value: null
+    valueType: text
+  - name: storage_size
+    options:
+      description: Storage size for pvc
+    value: "10Gi" 
+    valueType: text
+  version: v1
+  versionState: draft

@@ -1,0 +1,65 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://csc-jsc.com/wp-content/uploads/2023/06/logo68-23.png
+  description: Documents research assistant with full test/dev environment tools
+  displayName: Documents research assistant
+  name: doc-research-full-env-template
+  project: test
+spec:
+  iconURL: https://csc-jsc.com/wp-content/uploads/2023/06/logo68-23.png
+  agents:
+  - name: bcm11-agent 
+  resources:
+  - kind: resourcetemplate
+    name: ollama-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+  - kind: resourcetemplate
+    name: qdrant-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+  - kind: resourcetemplate
+    name: jenkins-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+
+  - dependsOn:
+    - name: ollama-rs-template
+    - name: qdrant-rs-template
+    kind: resourcetemplate
+    name: jupyter-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+
+
+  - dependsOn:
+    - name: jupyter-rs-template
+    kind: resourcetemplate
+    name: doc-research-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+
+
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  # variables:
+  # - name: jenkins_namespace
+  #   options:
+  #     description: Namespace for Jenkins deployment
+  #   value: jenkins
+  #   valueType: text
+  # - name: jenkins_release_name
+  #   options:
+  #     description: Jenkins image name
+  #   value: jenkins
+  #   valueType: text
+  version: v1
+  versionState: draft

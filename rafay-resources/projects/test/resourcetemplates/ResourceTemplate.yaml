@@ -1,0 +1,55 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: ResourceTemplate
+metadata:
+  name: nim-helm-deployment-test-rt
+  project: test
+spec:
+  provider: terraform
+  providerOptions:
+    terraform:
+      backendType: system
+  repositoryOptions:
+    branch: main
+    directoryPath: rafay-resources/projects/test/terraform/nim-helm
+    name: rafay-git-2
+  secret:
+    name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  - name: kubeconfig_path
+    options:
+      description: Kubeconfig path (leave empty if agent is in-cluster)
+      sensitive: true
+    value: sealed://variables.0.
+    valueType: text
+  - name: nim_namespace
+    options:
+      description: Namespace for NIM deployment
+    value: nim
+    valueType: text
+  - name: ngc_api_key
+    options:
+      description: NVIDIA NGC API Key
+      sensitive: true
+    value: sealed://variables.2.
+    valueType: text
+  - name: nim_model_path
+    options:
+      description: NIM Model Path from NGC
+    valueType: text
+  - name: nim_num_gpus
+    options:
+      description: Number of GPUs per replica
+    value: "1"
+    valueType: text
+  - name: nim_num_replicas
+    options:
+      description: Number of NIM replicas
+    value: "1" 
+    valueType: text
+  - name: helm_chart_version
+    options:
+      description: NIM Helm chart version
+    value: 1.7.0
+    valueType: text
+  version: v1
+  versionState: draft

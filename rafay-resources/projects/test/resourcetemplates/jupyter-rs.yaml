@@ -1,0 +1,45 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: ResourceTemplate
+metadata:
+  name: jupyter-rs-template
+  project: test
+spec:
+  provider: terraform
+  providerOptions:
+    terraform:
+      backendType: system
+  repositoryOptions:
+    branch: terraform
+    directoryPath: rafay-resources/projects/test/terraform/jupyterhub
+    name: rafay-git-2
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  # - name: kubeconfig_path
+  #   options:
+  #     description: Kubeconfig path (leave empty if agent is in-cluster)
+  #     sensitive: true
+  #   value: sealed://variables.0.
+  #   valueType: text
+  - name: namespace
+    options:
+      description: Namespace for Jupyter deployment
+    value: jhub
+    valueType: text
+  - name: release_name
+    options:
+      description: Helm name release
+    value: jupyterhub
+    valueType: text
+  - name: chart_version
+    options:
+      description: Jupyterhub chart version
+    value: null
+    valueType: text
+  - name: storage_size
+    options:
+      description: Storage size for pvc
+    value: "10Gi" 
+    valueType: text
+  version: v1
+  versionState: draft

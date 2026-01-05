@@ -1,0 +1,45 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: ResourceTemplate
+metadata:
+  name: doc-research-rs-template
+  project: test
+spec:
+  provider: terraform
+  providerOptions:
+    terraform:
+      backendType: system
+  repositoryOptions:
+    branch: terraform
+    directoryPath: rafay-resources/projects/test/terraform/doc-research
+    name: rafay-git-2
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  # - name: kubeconfig_path
+  #   options:
+  #     description: Kubeconfig path (leave empty if agent is in-cluster)
+  #     sensitive: true
+  #   value: sealed://variables.0.
+  #   valueType: text
+  - name: namespace_name
+    options:
+      description: Namespace for doc-research deployment
+    value: doc-research
+    valueType: text
+  - name: image_repo
+    options:
+      description: Image name
+    value: tuandatebayo/doc-research
+    valueType: text
+  # - name: storage_size
+  #   options:
+  #     description: Qdrant storage size
+  #   value: "50Gi"
+  #   valueType: text
+  # - name: service_type
+  #   options:
+  #     description: Service type for Qdrant
+  #   value: "NodePort"
+  #   valueType: text
+  version: v1
+  versionState: draft

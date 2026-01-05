@@ -1,0 +1,35 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://www.jenkins.io/images/logos/jenkins/jenkins.svg
+  description: Build great things at any scale
+  displayName: Jenkins
+  name: jenkins-env-template
+  project: test
+spec:
+  iconURL: https://www.jenkins.io/images/logos/jenkins/jenkins.svg
+  agents:
+  - name: bcm11-agent 
+  resources:
+  - kind: resourcetemplate
+    name: jenkins-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  - name: jenkins_namespace
+    options:
+      description: Namespace for Jenkins deployment
+    value: jenkins
+    valueType: text
+  - name: jenkins_release_name
+    options:
+      description: Jenkins image name
+    value: jenkins
+    valueType: text
+  version: v1
+  versionState: draft

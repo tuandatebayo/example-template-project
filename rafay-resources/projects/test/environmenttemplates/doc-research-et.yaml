@@ -1,0 +1,36 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://avatars.githubusercontent.com/u/130722866?s=200&v=4
+  description: Documents research assistant
+  displayName: Documents research assistant
+  name: doc-research-env-template
+  project: test
+spec:
+  iconURL: https://avatars.githubusercontent.com/u/130722866?s=200&v=4
+  agents:
+  - name: bcm11-agent 
+  resources:
+  - kind: resourcetemplate
+    name: doc-research-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  - name: namespace_name
+    options:
+      description: Namespace for doc-research deployment
+    value: doc-research
+    valueType: text
+  - name: image_repo
+    options:
+      description: Image name
+    value: tuandatebayo/doc-research
+    valueType: text
+  version: v1
+  versionState: draft

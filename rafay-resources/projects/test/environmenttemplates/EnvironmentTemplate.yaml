@@ -1,0 +1,78 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://developer.nvidia.com/nim
+  description: nothing here
+  displayName: just test, dont click.
+  name: 8-test
+  project: test
+spec:
+  agents:
+  - name: bcm11-agent
+  resources:
+  - kind: resourcetemplate
+    name: nim-helm-deployment-test-rt
+    resourceOptions:
+      version: v1
+    type: dynamic
+  secret:
+    name: file://artifacts/deploy-nim-llm-et/sealed-secret.yaml
+  variables:
+  - name: target_namespace
+    options:
+      description: Enter the Kubernetes namespace for NIM deployment (e.g., nim-llama2-7b).
+      override:
+        selectors:
+        - resource.nim-helm-deployment-test-rt.nim_namespace
+        type: allowed
+      required: true
+    value: nim-llm
+    valueType: text
+  - name: ngc_api_key_input
+    options:
+      description: Enter your NVIDIA NGC API Key.
+      override:
+        selectors:
+        - resource.nim-helm-deployment-test-rt.ngc_api_key
+        type: allowed
+      required: true
+      sensitive: true
+    value: sealed://variables.1.
+    valueType: text
+  - name: nim_model_selection
+    options:
+      description: Select or enter the NIM Model Path from NGC.
+      override:
+        restrictedValues:
+        - meta/llama-3.2-1b-instruct
+        - meta/llama-3.2-3b-instruct
+        selectors:
+        - resource.nim-helm-deployment-test-rt.nim_model_path
+        type: allowed
+      required: true
+    value: meta/llama-3.2-1b-instruct
+    valueType: text
+  - name: number_of_gpus
+    options:
+      description: Number of GPUs to allocate per NIM replica (e.g., 1, 2).
+      override:
+        selectors:
+        - resource.nim-helm-deployment-test-rt.nim_num_gpus
+        type: allowed
+      required: true
+    value: "1"
+    valueType: text
+  - name: number_of_replicas
+    options:
+      description: Number of NIM deployment replicas (e.g., 1).
+      override:
+        selectors:
+        - resource.nim-helm-deployment-test-rt.nim_num_replicas
+        type: allowed
+      required: true
+    value: "1"
+    valueType: text
+  version: v1
+  versionState: draft

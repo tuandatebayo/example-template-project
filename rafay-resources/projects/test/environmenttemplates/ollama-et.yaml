@@ -1,0 +1,45 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://ollama.com/public/ollama.png
+  description: Chat & build with open models
+  displayName: Ollama
+  name: ollama-env-template
+  project: test
+spec:
+  iconURL: https://ollama.com/public/ollama.png
+  agents:
+  - name: bcm11-agent 
+  resources:
+  - kind: resourcetemplate
+    name: ollama-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  - name: ollama_namespace
+    options:
+      description: Namespace for Ollama deployment
+    value: ollama
+    valueType: text
+  - name: ollama_image
+    options:
+      description: Ollama image name
+    value: ollama/ollama:latest
+    valueType: text
+  - name: ollama_storage_size
+    options:
+      description: Ollama storage size
+    value: "50Gi"
+    valueType: text
+  - name: ollama_gpu_count
+    options:
+      description: GPU requests
+    value: "1"
+    valueType: text
+  version: v1
+  versionState: draft

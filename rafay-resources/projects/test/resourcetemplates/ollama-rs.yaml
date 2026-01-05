@@ -1,0 +1,45 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: ResourceTemplate
+metadata:
+  name: ollama-rs-template
+  project: test
+spec:
+  provider: terraform
+  providerOptions:
+    terraform:
+      backendType: system
+  repositoryOptions:
+    branch: terraform
+    directoryPath: rafay-resources/projects/test/terraform/ollama
+    name: rafay-git-2
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  # - name: kubeconfig_path
+  #   options:
+  #     description: Kubeconfig path (leave empty if agent is in-cluster)
+  #     sensitive: true
+  #   value: sealed://variables.0.
+  #   valueType: text
+  - name: ollama_namespace
+    options:
+      description: Namespace for Ollama deployment
+    value: ollama
+    valueType: text
+  - name: ollama_image
+    options:
+      description: Ollama image name
+    value: ollama/ollama:latest
+    valueType: text
+  - name: ollama_storage_size
+    options:
+      description: Ollama storage size
+    value: "50Gi"
+    valueType: text
+  - name: ollama_gpu_count
+    options:
+      description: GPU requests
+    value: "1"
+    valueType: text
+  version: v1
+  versionState: draft

@@ -1,0 +1,50 @@
+apiVersion: eaas.envmgmt.io/v1
+kind: EnvironmentTemplate
+metadata:
+  annotations:
+    eaas.envmgmt.io/category: AI/ML
+    eaas.envmgmt.io/iconUrl: https://avatars.githubusercontent.com/u/73504361?s=200&v=4
+  description: Vector database for LLM
+  displayName: Qdrant
+  name: qdrant-env-template
+  project: test
+spec:
+  iconURL: https://avatars.githubusercontent.com/u/73504361?s=200&v=4
+  agents:
+  - name: bcm11-agent 
+  resources:
+  - kind: resourcetemplate
+    name: qdrant-rs-template
+    resourceOptions:
+      version: v1
+    type: dynamic
+  # secret:
+  #   name: file://artifacts/nim-helm-deployment-test-rt/sealed-secret.yaml
+  variables:
+  - name: namespace_name
+    options:
+      description: Namespace for Qdrant deployment
+      # override:
+      #   selectors:
+      #   - resource.nim-helm-deployment-test-rt.nim_namespace
+      #   type: allowed
+      # required: true
+    value: qdrant
+    valueType: text
+  - name: image_repo
+    options:
+      description: Qdrant image name
+    value: qdrant/qdrant
+    valueType: text
+  - name: storage_size
+    options:
+      description: Qdrant storage size
+    value: "50Gi"
+    valueType: text
+  - name: service_type
+    options:
+      description: Service type for Qdrant
+    value: "NodePort"
+    valueType: text
+  version: v1
+  versionState: draft
